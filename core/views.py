@@ -44,6 +44,11 @@ class HomeView(TemplateView):
         context['total_guide_count'] = GuideArticle.objects.filter(is_active=True).count()
         context['review_snapshot'] = ReviewSnapshot.objects.filter(is_current=True).exclude(verification_evidence='').exclude(source_url='').first()
         context['business_facts'] = BusinessFact.objects.filter(active=True)
+        context['crescent_tour'] = Tour.objects.published().filter(slug='crescent-island').first()
+        context['crescent_fees'] = valid_on(
+            ExternalFee.objects.filter(provider_name__icontains='Crescent'),
+            timezone.localdate(),
+        ).order_by('id')
         return context
 
 
@@ -73,6 +78,11 @@ class PricesView(TemplateView):
         context['hotel_accesses'] = HotelAccess.objects.filter(is_published=True).select_related('property').order_by('property__order', 'property__name')
         context['review_snapshot'] = ReviewSnapshot.objects.filter(is_current=True).exclude(verification_evidence='').exclude(source_url='').first()
         context['business_facts'] = BusinessFact.objects.filter(active=True)
+        context['crescent_tour'] = Tour.objects.published().filter(slug='crescent-island').first()
+        context['crescent_fees'] = valid_on(
+            ExternalFee.objects.filter(provider_name__icontains='Crescent'),
+            timezone.localdate(),
+        ).order_by('id')
         return context
 
 

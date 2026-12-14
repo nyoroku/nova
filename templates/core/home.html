@@ -223,7 +223,7 @@
 
           <div style="padding: 20px;">
             <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--color-ultraviolet); margin-bottom: 6px;">
-              {{ tour.best_for|truncatewords:4 }}
+              {{ tour.best_for|truncatewords:6 }}
             </div>
             <h3 style="font-size: 1.22rem; margin-bottom: 8px;">
               <a href="{{ tour.get_absolute_url }}">{{ tour.name }}</a>
@@ -548,29 +548,107 @@
 </section>
 
 <!-- 09. CRESCENT ISLAND -->
-<section class="nova-section">
+<section id="crescent-island-rates" class="nova-section">
   <div class="nova-shell">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; align-items: center;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px; align-items: start;">
       
-      <div style="border-radius: var(--radius-xl); overflow: hidden; aspect-ratio: 4/3; background: #23222B;">
-        <img src="{% static 'images/hero_crescent.webp' %}" alt="Crescent Island Game Sanctuary walking safari Lake Naivasha boat ride" style="width: 100%; height: 100%; object-fit: cover;">
+      <div>
+        <div style="border-radius: var(--radius-xl); overflow: hidden; aspect-ratio: 4/3; background: #23222B; margin-bottom: 18px;">
+          <img src="{% static 'images/hero_crescent.webp' %}" alt="Crescent Island Game Sanctuary walking safari Lake Naivasha boat ride" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="background: var(--color-ice); border: 1px solid var(--color-ice-muted); border-radius: var(--radius-lg); padding: 18px 20px;">
+          <div style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; color: var(--color-ultraviolet); margin-bottom: 6px;">
+            {% trans "Nova Boat Crossing vs. Sanctuary Entry" %}
+          </div>
+          <p style="font-size: 0.88rem; color: var(--color-text-body); line-height: 1.55; margin: 0;">
+            <strong>{% trans "Nova Private Boat Transfer:" %}</strong> {% if crescent_tour and crescent_tour.starting_rate %}{{ crescent_tour.starting_rate.currency }} {{ crescent_tour.starting_rate.amount|floatformat:"-2" }} {{ crescent_tour.starting_rate.unit_label }}{% else %}Private boat transfer{% endif %} (up to 7 guests, return crossing + captain standby). <strong>{% trans "Crescent Island Gate Fees:" %}</strong> Paid separately at the sanctuary gate per visitor category shown opposite.
+          </p>
+        </div>
       </div>
 
       <div>
         <span class="nova-kicker">{% trans "CRESCENT ISLAND BOAT SAFARI & WALKING TOUR" %}</span>
-        <h2 class="nova-title-section" style="margin-bottom: 18px;">
+        <h2 class="nova-title-section" style="margin-bottom: 14px;">
           {% trans "Lake Naivasha Boat Ride & Crescent Island Walking Safari" %}
         </h2>
-        <p class="nova-prose" style="margin-bottom: 20px;">
-          {% trans "Crescent Island Game Sanctuary is a volcanic crater rim rising out of Lake Naivasha. Because no predators inhabit the sanctuary, you can walk among wild giraffes, Burchell's zebras, wildebeest, and gazelles with complete peace of mind." %}
-        </p>
-        <p class="nova-prose" style="margin-bottom: 28px;">
-          {% trans "Nova arranges your private" %} <strong>{% trans "Crescent Island boat ride" %}</strong> {% trans "directly to the island's western jetty, provides captain standby while you hike, and ensures a safe return crossing. Island sanctuary admission fees are confirmed and paid separately at the gate." %}
+        <p class="nova-prose" style="margin-bottom: 14px;">
+          {% trans "Crescent Island Game Sanctuary is a volcanic crater rim rising out of Lake Naivasha. Because no big-cat predators inhabit the sanctuary, you can walk among wild giraffes, Burchell's zebras, wildebeest, and gazelles with complete peace of mind." %}
         </p>
 
-        <a href="{% url 'tours:tour_detail' slug='crescent-island' %}" class="nova-btn-dark">
-          Plan Crescent Island &rarr;
-        </a>
+        <!-- Official 2026 Crescent Island Sanctuary Rates Table -->
+        <div style="background: #FFFFFF; border: 1px solid var(--color-ice-muted); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); margin: 20px 0 22px 0;">
+          <div style="background: var(--color-obsidian); color: #FFFFFF; padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+            <div>
+              <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-acid-lime); font-weight: 800;">
+                Official Sanctuary Rack Rates &bull; 1 Jan – 31 Dec 2026
+              </div>
+              <h3 style="color: #FFFFFF; font-size: 1.05rem; margin: 2px 0 0 0;">Crescent Island Game Sanctuary Entry Fees (VAT Included)</h3>
+            </div>
+            <span class="nova-badge nova-badge-lime" style="font-size: 0.7rem;">Children 5–15 yrs</span>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+              <thead>
+                <tr style="background: var(--color-ice); text-align: left; border-bottom: 1px solid var(--color-ice-muted);">
+                  <th scope="col" style="padding: 10px 16px; color: var(--color-obsidian); font-weight: 700;">Visitor Category</th>
+                  <th scope="col" style="padding: 10px 16px; color: var(--color-obsidian); font-weight: 700;">KES Rate</th>
+                  <th scope="col" style="padding: 10px 16px; color: var(--color-obsidian); font-weight: 700;">USD Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--color-ice-muted);">
+                  <td style="padding: 9px 16px; font-weight: 600; color: var(--color-obsidian);">Non-Resident Adult</td>
+                  <td style="padding: 9px 16px; font-weight: 700; color: var(--color-ultraviolet);">Kshs 4,000</td>
+                  <td style="padding: 9px 16px; color: var(--color-text-body);">$33</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--color-ice-muted); background: rgba(244, 245, 250, 0.45);">
+                  <td style="padding: 9px 16px; font-weight: 600; color: var(--color-obsidian);">Non-Resident Student</td>
+                  <td style="padding: 9px 16px; font-weight: 700; color: var(--color-ultraviolet);">Kshs 2,700</td>
+                  <td style="padding: 9px 16px; color: var(--color-text-body);">$22</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--color-ice-muted);">
+                  <td style="padding: 9px 16px; font-weight: 600; color: var(--color-obsidian);">Non-Resident Child (5–15 yrs)</td>
+                  <td style="padding: 9px 16px; font-weight: 700; color: var(--color-ultraviolet);">Kshs 2,000</td>
+                  <td style="padding: 9px 16px; color: var(--color-text-body);">$16</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--color-ice-muted); background: rgba(244, 245, 250, 0.45);">
+                  <td style="padding: 9px 16px; font-weight: 600; color: var(--color-obsidian);">Resident Adult</td>
+                  <td style="padding: 9px 16px; font-weight: 700; color: var(--color-ultraviolet);">Kshs 1,100</td>
+                  <td style="padding: 9px 16px; color: var(--color-text-muted);">&mdash;</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--color-ice-muted);">
+                  <td style="padding: 9px 16px; font-weight: 600; color: var(--color-obsidian);">Resident Child (5–15 yrs)</td>
+                  <td style="padding: 9px 16px; font-weight: 700; color: var(--color-ultraviolet);">Kshs 550</td>
+                  <td style="padding: 9px 16px; color: var(--color-text-muted);">&mdash;</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--color-ice-muted); background: rgba(244, 245, 250, 0.45);">
+                  <td style="padding: 9px 16px; font-weight: 600; color: var(--color-obsidian);">Kenyan Citizen Adult</td>
+                  <td style="padding: 9px 16px; font-weight: 700; color: var(--color-ultraviolet);">Kshs 800</td>
+                  <td style="padding: 9px 16px; color: var(--color-text-muted);">&mdash;</td>
+                </tr>
+                <tr>
+                  <td style="padding: 9px 16px; font-weight: 600; color: var(--color-obsidian);">Kenyan Citizen Child (5–15 yrs)</td>
+                  <td style="padding: 9px 16px; font-weight: 700; color: var(--color-ultraviolet);">Kshs 400</td>
+                  <td style="padding: 9px 16px; color: var(--color-text-muted);">&mdash;</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="padding: 10px 16px; background: var(--color-ice); border-top: 1px solid var(--color-ice-muted); font-size: 0.78rem; color: var(--color-text-muted); line-height: 1.5;">
+            All children aged 5 to 15 years. VAT included. Crescent Island fees are controlled by Crescent Island Game Sanctuary (<a href="https://www.crescentisland.co/" target="_blank" rel="noopener" style="color: var(--color-ultraviolet); font-weight: 600;">crescentisland.co</a>) and may be altered due to currency fluctuations.{% if crescent_fees and crescent_fees.0.last_verified_at %} Last verified {{ crescent_fees.0.last_verified_at|date:"j M Y" }}.{% endif %}
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="{% url 'tours:tour_detail' slug='crescent-island' %}" class="nova-btn-dark">
+            Plan Crescent Island Boat &amp; Walk &rarr;
+          </a>
+          <a href="{{ brand.whatsapp_url }}?text=Hi%20Nova.%20I%20would%20like%20to%20plan%20a%20Crescent%20Island%20boat%20ride." target="_blank" rel="noopener" data-nova-event="whatsapp_click" data-cta-location="home_crescent_rates" class="nova-btn-primary">
+            WhatsApp for Crescent Island &rarr;
+          </a>
+        </div>
       </div>
 
     </div>
